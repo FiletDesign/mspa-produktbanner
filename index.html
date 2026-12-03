@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Produktbanner — Mspa</title>
+  <meta name="robots" content="noindex">
+  <style>
+    @font-face {
+      font-family: Gotham;
+      font-style: normal;
+      font-weight: 500;
+      font-display: swap;
+      src: url("https://mspa.no/wp-content/uploads/2025/03/GothamMedium.ttf") format("truetype");
+    }
+    @font-face {
+      font-family: Gotham;
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+      src: url("https://mspa.no/wp-content/uploads/2025/03/GothamBold.ttf") format("truetype");
+    }
+    @font-face {
+      font-family: Gotham;
+      font-style: normal;
+      font-weight: 900;
+      font-display: swap;
+      src: url("https://mspa.no/wp-content/uploads/2025/03/GothamBlack.ttf") format("truetype");
+    }
+
+    :root {
+      --navy: #192a3d;
+      --ink: #141414;
+      --muted: #5c564f;
+      --line: #e6e1dc;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #fff;
+      color: var(--ink);
+      font-family: Gotham, "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-weight: 500;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .top {
+      background: var(--navy);
+      color: #fff;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      line-height: 40px;
+    }
+
+    .head {
+      display: flex;
+      align-items: center;
+      height: 74px;
+      padding: 0 28px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .logo { height: 42px; width: auto; }
+
+    .page {
+      width: min(1040px, calc(100% - 48px));
+      margin: 28px auto 0;
+    }
+
+    .kicker {
+      margin: 0;
+      text-align: center;
+      font-size: 15px;
+    }
+
+    .series {
+      margin: 2px 0 18px;
+      text-align: center;
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: 22px;
+      font-weight: 400;
+    }
+
+    .ingress {
+      max-width: 820px;
+      margin: 0 auto 22px;
+      text-align: center;
+      font-size: 15px;
+      line-height: 1.45;
+    }
+
+    .banner {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      margin: 0 0 28px;
+      padding: 16px 18px 15px 22px;
+      background: var(--navy);
+      color: #fff;
+    }
+
+    .banner-copy { min-width: 0; }
+
+    .shout {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      text-transform: uppercase;
+    }
+
+    .fine {
+      margin: 6px 0 0;
+      font-size: 13px;
+      line-height: 1.35;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .go {
+      flex: none;
+      margin-left: auto;
+      padding: 12px 16px 11px;
+      background: #fff;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1;
+      border-radius: 999px;
+      transition: transform 0.2s ease;
+    }
+
+    .banner:hover .go { transform: translateY(-2px); }
+
+    .product {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .product img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .offer h2 {
+      margin: 0 0 10px;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .offer p {
+      margin: 0 0 12px;
+      font-size: 15px;
+      line-height: 1.45;
+    }
+
+    .offer .when {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .related {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 36px;
+    }
+
+    .card {
+      padding: 16px;
+      border: 1px solid var(--line);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .card span {
+      display: block;
+      margin-top: 6px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .icons {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 8px;
+      margin: 28px 0 64px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+    }
+
+    .icons div { text-align: center; }
+
+    .icons img {
+      width: 54px;
+      height: 54px;
+      object-fit: contain;
+    }
+
+    .icons p {
+      margin: 6px 0 0;
+      font-size: 11px;
+      line-height: 1.25;
+      color: #3c3834;
+    }
+
+    .phone-wrap {
+      display: flex;
+      justify-content: center;
+      padding: 48px 20px 72px;
+      background: #f6f4f2;
+    }
+
+    .phone {
+      container-type: inline-size;
+      width: min(390px, 100%);
+      background: #fff;
+    }
+
+    @container (max-width: 700px) {
+      .page { width: 100%; margin: 0; padding: 18px 16px 28px; }
+      .series { font-size: 18px; }
+      .ingress { font-size: 14px; margin-bottom: 16px; }
+      .banner {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        padding: 16px;
+        margin-bottom: 18px;
+      }
+      .shout { font-size: 16px; }
+      .fine { font-size: 12.5px; }
+      .go { margin-left: 0; align-self: flex-start; }
+      .product { grid-template-columns: 1fr; gap: 14px; }
+      .offer h2 { font-size: 18px; }
+      .related { grid-template-columns: 1fr; margin-top: 22px; }
+      .icons {
+        grid-template-columns: repeat(4, 1fr);
+        margin-bottom: 8px;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .head { height: 64px; }
+      .phone-wrap { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .go { transition: none; }
+      .banner:hover .go { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top">NORGES MEST SOLGTE BOBLEBAD</div>
+  <header class="head">
+    <img class="logo" src="logo.png" alt="Mspa">
+  </header>
+
+  <div class="page">
+    <p class="kicker">6 personer</p>
+    <p class="series">Comfort, Nyheter Mspa-serien</p>
+    <p class="ingress">COMFORT-kolleksjonen tilbyr en enkel luftboble-massasje ved å levere tusenvis av bobler som masserer kroppen. Alle modellene har det nyeste filtreringssystemet.</p>
+
+    <a class="banner" href="https://mspa.no/produkter/nyheter-mspa/">
+      <span class="banner-copy">
+        <p class="shout">Forhåndsbestille 2027-nyhetene nå – se utvalget – betal 0,- nå*</p>
+        <p class="fine">*Velg Klarna i kassen. Du betaler 0 kr nå. Fakturaen forfaller 30 dager etter at badet er levert. Utsending feb/mars 2027.</p>
+      </span>
+      <span class="go">Se utvalget</span>
+    </a>
+
+    <div class="product">
+      <img src="mist.jpg" alt="Mspa Mist">
+      <div class="offer">
+        <h2>Forhåndsbestill Mspa Mist – betal 0 kr nå</h2>
+        <p>Sikre deg bestselgeren fra neste leveranse. Velg Klarna faktura i kassen, så betaler du 0 kr når du bestiller. Fakturaen forfaller først 30 dager etter at boblebadet er levert.</p>
+        <p class="when">Forventet utsending fra vårt lager<br>Feb/mars – 2027</p>
+      </div>
+    </div>
+
+    <div class="related">
+      <div class="card">Filter til Comfort og Mist</div>
+      <div class="card">Tab Twenty Startpakke</div>
+      <div class="card">Isolasjonslokk 6p</div>
+    </div>
+
+    <div class="icons">
+      <div><img src="icons/hand.png" alt=""><p>Håndkontroll</p></div>
+      <div><img src="icons/varme.png" alt=""><p>Varmeteknologi</p></div>
+      <div><img src="icons/boble.png" alt=""><p>Boblefunksjon</p></div>
+      <div><img src="icons/timer.png" alt=""><p>Energibesparende timer</p></div>
+      <div><img src="icons/filter.png" alt=""><p>Smart filtrering</p></div>
+      <div><img src="icons/barn.png" alt=""><p>Barnesikring</p></div>
+      <div><img src="icons/frys.png" alt=""><p>Anti-frys system</p></div>
+      <div><img src="icons/anti.png" alt=""><p>Antibakteriell materiale</p></div>
+    </div>
+  </div>
+
+  <div class="phone-wrap">
+    <div class="phone">
+      <div class="page">
+        <p class="kicker">6 personer</p>
+        <p class="series">Comfort, Nyheter Mspa-serien</p>
+        <p class="ingress">COMFORT-kolleksjonen tilbyr en enkel luftboble-massasje ved å levere tusenvis av bobler som masserer kroppen.</p>
+        <a class="banner" href="https://mspa.no/produkter/nyheter-mspa/">
+          <span class="banner-copy">
+            <p class="shout">Forhåndsbestille 2027-nyhetene nå – se utvalget – betal 0,- nå*</p>
+            <p class="fine">*Velg Klarna i kassen. Du betaler 0 kr nå. Fakturaen forfaller 30 dager etter at badet er levert. Utsending feb/mars 2027.</p>
+          </span>
+          <span class="go">Se utvalget</span>
+        </a>
+        <div class="product">
+          <img src="mist.jpg" alt="Mspa Mist">
+          <div class="offer">
+            <h2>Forhåndsbestill Mspa Mist – betal 0 kr nå</h2>
+            <p>Velg Klarna faktura i kassen, så betaler du 0 kr nå. Fakturaen forfaller 30 dager etter levering.</p>
+            <p class="when">Utsending feb/mars 2027</p>
+          </div>
+        </div>
+        <div class="related">
+          <div class="card">Filter til Comfort og Mist</div>
+          <div class="card">Tab Twenty Startpakke</div>
+          <div class="card">Isolasjonslokk 6p</div>
+        </div>
+        <div class="icons">
+          <div><img src="icons/hand.png" alt=""><p>Håndkontroll</p></div>
+          <div><img src="icons/varme.png" alt=""><p>Varmeteknologi</p></div>
+          <div><img src="icons/boble.png" alt=""><p>Boblefunksjon</p></div>
+          <div><img src="icons/timer.png" alt=""><p>Energibesparende timer</p></div>
+          <div><img src="icons/filter.png" alt=""><p>Smart filtrering</p></div>
+          <div><img src="icons/barn.png" alt=""><p>Barnesikring</p></div>
+          <div><img src="icons/frys.png" alt=""><p>Anti-frys system</p></div>
+          <div><img src="icons/anti.png" alt=""><p>Antibakteriell materiale</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
