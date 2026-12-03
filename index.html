@@ -124,6 +124,9 @@
     }
 
     .go {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
       flex: none;
       margin-left: auto;
       padding: 12px 16px 11px;
@@ -133,10 +136,28 @@
       font-weight: 700;
       line-height: 1;
       border-radius: 999px;
-      transition: transform 0.2s ease;
     }
 
-    .banner:hover .go { transform: translateY(-2px); }
+    .go::after {
+      content: "";
+      position: absolute;
+      top: -50%;
+      bottom: -50%;
+      left: 0;
+      width: 55%;
+      background: linear-gradient(100deg, transparent, rgba(110, 181, 167, 0.72), transparent);
+      transform: translateX(-220%) skewX(-18deg);
+      pointer-events: none;
+    }
+
+    .banner:hover .go::after {
+      animation: sweep 0.7s ease;
+    }
+
+    @keyframes sweep {
+      from { transform: translateX(-220%) skewX(-18deg); }
+      to { transform: translateX(320%) skewX(-18deg); }
+    }
 
     .product {
       display: grid;
@@ -258,8 +279,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .go { transition: none; }
-      .banner:hover .go { transform: none; }
+      .banner:hover .go::after { animation: none; }
     }
   </style>
 </head>
